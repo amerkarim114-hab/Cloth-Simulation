@@ -356,11 +356,11 @@ catch(e){ document.getElementById('fallback').classList.add('on'); }
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(46, innerWidth/innerHeight, 0.05, 200);
-camera.position.set(1.6, 1.2, 6.2);
+camera.position.set(1.4, 1.1, 7.4);
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = .08;
-controls.target.set(0, 0.2, 0);
+controls.target.set(0, 0.3, 0);
 controls.minDistance = 2; controls.maxDistance = 20;
 
 scene.add(new THREE.AmbientLight(0xffffff, .55));
@@ -435,7 +435,7 @@ function reset(preset){
   if(preset === 'flag'){
     for(let i=0;i<cloth.n;i++){ cloth.pos[i*3+1] += 0.9; cloth.prev[i*3+1] += 0.9; }
   } else if(preset === 'curtain'){
-    for(let i=0;i<cloth.n;i++){ cloth.pos[i*3+1] += 1.15; cloth.prev[i*3+1] += 1.15; }
+    for(let i=0;i<cloth.n;i++){ cloth.pos[i*3+1] += 0.55; cloth.prev[i*3+1] += 0.55; }
   } else if(preset === 'drape'){
     for(let i=0;i<cloth.n;i++){ cloth.pos[i*3+1] += 1.9; cloth.prev[i*3+1] += 1.9; }
   } else {
