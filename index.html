@@ -97,8 +97,8 @@
   <p class="sub" data-i18n="panelSub">A grid of particles held together by distance constraints, stepped with verlet integration. Pin it, blow on it, drape it over the ball, or pull hard enough and it tears.</p>
   <div class="presets" id="presets" role="group" aria-label="Presets">
     <button class="preset" data-preset="flag" aria-pressed="false" data-i18n="pFlag">Flag</button>
-    <button class="preset" data-preset="curtain" aria-pressed="true" data-i18n="pCurtain">Curtain</button>
-    <button class="preset" data-preset="drape" aria-pressed="false" data-i18n="pDrape">Over the ball</button>
+    <button class="preset" data-preset="curtain" aria-pressed="false" data-i18n="pCurtain">Curtain</button>
+    <button class="preset" data-preset="drape" aria-pressed="true" data-i18n="pDrape">Over the ball</button>
     <button class="preset" data-preset="free" aria-pressed="false" data-i18n="pFree">Free fall</button>
   </div>
   <label class="field"><span data-i18n="wind">Wind</span><output id="outWind">0.55</output>
@@ -342,7 +342,7 @@ const CLOTH = (() => {
 
 /* ---------------- state ---------------- */
 const state = {
-  preset:'curtain', wind:0.55, gravity:9.8, iterations:4, tear:1.6,
+  preset:'drape', wind:0.55, gravity:9.8, iterations:4, tear:1.6,
   paused:false, tearing:false, wire:false, ball:true
 };
 const BALL = {on:true, x:0, y:-1.15, z:0.1, r:1.15};
@@ -437,10 +437,14 @@ function reset(preset){
   } else if(preset === 'curtain'){
     for(let i=0;i<cloth.n;i++){ cloth.pos[i*3+1] += 0.55; cloth.prev[i*3+1] += 0.55; }
   } else if(preset === 'drape'){
-    for(let i=0;i<cloth.n;i++){ cloth.pos[i*3+1] += 1.9; cloth.prev[i*3+1] += 1.9; }
+    for(let i=0;i<cloth.n;i++){ cloth.pos[i*3+1] += 0.2; cloth.prev[i*3+1] += 0.2; }
   } else {
     for(let i=0;i<cloth.n;i++){ cloth.pos[i*3+1] += 2.2; cloth.prev[i*3+1] += 2.2; }
   }
+  // the sphere has to sit where the cloth can actually reach it, or the
+  // "over the ball" preset would just hang in the air above it
+  BALL.y = (preset === 'drape') ? 0.45 : -1.15;
+  ballMesh.position.set(BALL.x, BALL.y, BALL.z);
   buildClothMesh();
   syncGeometry();
   updateStats();
@@ -549,7 +553,7 @@ try{
   const sl = localStorage.getItem('drape.lang'); if(sl) applyLang(sl);
   const th = localStorage.getItem('drape.theme'); if(th) applyTheme(th);
 }catch(e){}
-reset('curtain');
+reset('drape');
 requestAnimationFrame(frame);
 </script>
 </body>
